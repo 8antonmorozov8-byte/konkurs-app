@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Конкурс «Угадай скидку»</title>
+    
+    <!-- Стили VK UI -->
+    <script src="https://unpkg.com/@vkontakte/vk-bridge"></script>
+    <link href="https://unpkg.com/@vkontakte/vkui/dist/vkui.css" rel="stylesheet">
+    <script src="https://unpkg.com/@vkontakte/vkui/dist/vkui.js"></script>
+    
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #f5f6f7;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #4a90e2, #5ac7fa);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 600;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .prize-box {
+            background: linear-gradient(135deg, #ffd700, #ffc107);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            border: 2px solid #ff9800;
+        }
+        
+        .prize-box h2 {
+            color: #b71c1c;
+            margin-top: 0;
+            font-size: 24px;
+        }
+        
+        .prize-box p {
+            font-size: 18px;
+            margin: 10px 0;
+        }
+        
+        .rules {
+            background: #f8f9fa;
+            border-left: 4px solid #4a90e2;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .rules h3 {
+            color: #333;
+            margin-top: 0;
+        }
+        
+        .format {
+            background: #e8f5e9;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        .format pre {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 16px;
+            color: #333;
+            border: 1px solid #ddd;
+        }
+        
+        .max-bonus {
+            background: #ffebee;
+            border: 1px solid #f44336;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        .button-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .participate-btn {
+            background: linear-gradient(45deg, #2196f3, #1976d2);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            min-width: 250px;
+        }
+        
+        .participate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(33, 150, 243, 0.4);
+        }
+        
+        .participate-btn:active {
+            transform: translateY(0);
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 14px;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>🏆 КОНКУРС «Угадай скидку» 🏆</h1>
+        <p>Выиграй до 1500 ₽ кэшбэка!</p>
+    </div>
+    
+    <div class="content">
+        <div class="prize-box">
+            <h2>💰 Приз победителю: ДО 1500 ₽!</h2>
+            <p>Базовый приз: 1000 ₽</p>
+            <p>Бонус за подписку на MAX: +500 ₽</p>
+        </div>
+        
+        <div class="rules">
+            <h3>🎯 Что нужно сделать:</h3>
+            <ol>
+                <li>Подпишись на сообщество ТовароМания ✅</li>
+                <li>Оставь комментарий под постом конкурса 👇</li>
+                <li>Нажми кнопку ниже — участвуй в конкурсе!</li>
+                <li>Пришли боту три числа через пробел — твои ставки</li>
+            </ol>
+        </div>
+        
+        <div class="format">
+            <strong>✅ Формат ставок:</strong>
+            <pre>45 60 35</pre>
+            <p>Где: первое число — скидка на Товар 1, второе — на Товар 2, третье — на Товар 3</p>
+        </div>
+        
+        <div class="max-bonus">
+            <strong>🔥 БОНУС ДЛЯ ПОДПИСЧИКОВ MAX!</strong><br>
+            Если победитель подписан на наш канал MAX — приз увеличивается на 500 ₽!<br>
+            Канал MAX: https://max.ru/channel_sale_box_ru
+        </div>
+        
+        <div class="button-container">
+            <button id="participateBtn" class="participate-btn">🏆 УЧАСТВОВАТЬ В КОНКУРСЕ</button>
+        </div>
+        
+        <div class="footer">
+            <p>© ТовароМания | Конкурс проводится с [дата] по [дата]</p>
+        </div>
+    </div>
+</div>
+
+<script>
+// Инициализация VK Bridge
+bridge.send('VKWebAppInit');
+
+// Функция отправки сообщения боту
+async function participateInContest() {
+    try {
+        // Проверяем авторизацию пользователя
+        const auth = await bridge.send('VKWebAppGetUserInfo');
+        
+        // Отправляем сообщение боту сообщества
+        await bridge.send('VKWebAppSendMessage', {
+            peer_id: 'club243955218', // ID твоего сообщества
+            message: 'участвую'
+        });
+        
+        alert('✅ Отлично! Ты записан в участники!\n\nТеперь напиши боту три числа через пробел — твои ставки на скидки!');
+        
+    } catch (error) {
+        console.error('Ошибка:', error);
+        alert('❌ Произошла ошибка. Попробуй ещё раз или напиши боту вручную: участвую');
+    }
+}
+
+// Обработчик клика по кнопке
+document.getElementById('participateBtn').addEventListener('click', participateInContest);
+</script>
+
+</body>
+</html>
